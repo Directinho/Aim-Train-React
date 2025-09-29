@@ -3,6 +3,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import Head from "next/head";
 import "bootstrap/dist/css/bootstrap.min.css";
+import "./styles.css";
 
 export default function Home() {
   const [jogoAtivo, setJogoAtivo] = useState(false);
@@ -92,7 +93,7 @@ export default function Home() {
         <div
           ref={painelRef}
           onClick={cliquePainel}
-          className="position-relative bg-light rounded"
+          className="position-relative bg-light rounded game-panel"
           style={{
             height: "400px",
             cursor: jogoAtivo ? "crosshair" : "default",
@@ -103,7 +104,7 @@ export default function Home() {
           {alvo && jogoAtivo && (
             <div
               onClick={acertarAlvo}
-              className="bg-danger rounded-circle position-absolute"
+              className="bg-danger rounded-circle position-absolute target"
               style={{
                 width: 40,
                 height: 40,
